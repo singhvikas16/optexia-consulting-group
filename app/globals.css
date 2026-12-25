@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Libre Franklin", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-400 text-navy-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Sentence-case section labels — calm, not uppercase-tracked */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-sm font-medium text-teal-600;
+  }
+
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2.5 text-sm font-medium text-brand-400;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium
+      transition-colors duration-200 ease-out-expo focus:outline-none focus-visible:ring-2
+      focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  /* Primary green CTA with deep-navy text (matches the brand) */
+  .btn-brand {
+    @apply btn bg-brand-500 text-navy-950 hover:bg-brand-400 focus-visible:ring-offset-paper;
+  }
+
+  .btn-navy {
+    @apply btn bg-navy-900 text-white hover:bg-navy-800 focus-visible:ring-offset-paper;
+  }
+
+  .btn-outline {
+    @apply btn border border-white/25 bg-transparent text-white hover:border-brand-400 hover:text-brand-400
+      focus-visible:ring-offset-navy-950;
+  }
+
+  .btn-outline-ink {
+    @apply btn border border-line bg-white text-ink hover:border-teal-500 hover:text-teal-600
+      focus-visible:ring-offset-paper;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors
+      hover:text-teal-600;
+  }
+  .link-arrow svg {
+    @apply transition-transform duration-200 ease-out-expo;
+  }
+  .link-arrow:hover svg {
+    @apply translate-x-1;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-[2.5rem] lg:text-[3rem];
+  }
+
+  /* Animated underline for nav / inline links */
+  .ul-anim {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ul-anim:hover {
+    background-size: 100% 2px;
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .group\/mq:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Insights carousel */
+.carousel-btn {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid #d8e0ea;
+  background: #fbfcfe;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #13294b;
+  transition: color 0.2s, border-color 0.2s;
+}
+.carousel-btn:hover {
+  border-color: #159a8c;
+  color: #0f8a7e;
+}
+.carousel-btn-dark {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #fff;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.carousel-btn-dark:hover {
+  border-color: #80bc42;
+  color: #93cc58;
+  background: rgba(255, 255, 255, 0.08);
+}
+.ins-track {
+  scrollbar-width: none;
+}
+.ins-track::-webkit-scrollbar {
+  display: none;
+}
+@keyframes ins-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.ins-float {
+  animation: ins-float 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ins-float {
+    animation: none;
+  }
+}
+
+/* Logo wordmark — teal→green shimmer sweep across the name */
+@keyframes logo-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -130% 0;
+  }
+}
+.logo-name,
+.logo-name-dark {
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: logo-shimmer 7.5s ease-in-out infinite;
+}
+/* restrained, big-4 style: solid wordmark with a single quiet sheen passing through */
+.logo-name {
+  background-image: linear-gradient(
+    90deg,
+    #13294b 0%,
+    #13294b 46%,
+    #2f7f77 50%,
+    #13294b 54%,
+    #13294b 100%
+  );
+}
+.logo-name-dark {
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff 46%,
+    #bfe6e0 50%,
+    #ffffff 54%,
+    #ffffff 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-name,
+  .logo-name-dark {
+    animation: none;
+    background-position: 0 0;
+  }
+}
+
+/* Partner logo marquee — continuous right-to-left scroll */
+@keyframes partner-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: partner-marquee 32s linear infinite;
+}
+.partner-mq:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Premium soft resting shadow for standalone cards */
+.card-soft {
+  box-shadow: 0 1px 2px rgba(8, 19, 38, 0.04), 0 10px 30px -22px rgba(8, 19, 38, 0.25);
+}
+
+/* Hero block bob (per-block, staggered) */
+@keyframes ob-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Thin, themed scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #081326;
+}
+::-webkit-scrollbar-thumb {
+  background: #159a8c;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1cb3a2;
+}
